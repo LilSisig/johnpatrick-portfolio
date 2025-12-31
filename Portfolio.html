@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Patrick Rañola | IT Portfolio</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Typed.js -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<style>
+:root{
+  --bg:#0f0f1a;
+  --card:rgba(255,255,255,.06);
+  --text:#ffffff;
+  --accent:#9d8cff;
+}
+.light{
+  --bg:#f8f9fa;
+  --card:#ffffff;
+  --text:#111;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+/* Navbar */
+.navbar{
+  backdrop-filter:blur(15px);
+  background:rgba(0,0,0,.65);
+}
+.navbar a{color:var(--text)!important}
+
+/* Hero */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero h1{font-size:3.5rem;font-weight:700}
+.hero span{color:var(--accent)}
+.hero .btn{
+  background:linear-gradient(135deg,#6f42c1,#0d6efd);
+  border:none;
+  color:white;
+  padding:12px 32px;
+  border-radius:50px;
+  transition:.3s;
+}
+.hero .btn:hover{transform:scale(1.1)}
+
+/* Glass card */
+.glass{
+  background:var(--card);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  padding:30px;
+  transition:.3s;
+}
+.glass:hover{transform:translateY(-10px)}
+
+/* Counters */
+.counter{
+  font-size:2.5rem;
+  font-weight:700;
+  color:var(--accent);
+}
+
+/* Skills */
+.progress{height:10px;background:#222}
+.progress-bar{
+  background:linear-gradient(90deg,#6f42c1,#0d6efd)
+}
+
+/* Badges */
+.badge-img{
+  width:90px;
+  transition:.3s;
+}
+.badge-img:hover{
+  transform:scale(1.15);
+}
+
+/* Projects */
+.project-card{position:relative;overflow:hidden}
+.project-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  opacity:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:.3s;
+}
+.project-card:hover .project-overlay{opacity:1}
+
+footer{
+  background:#090912;
+  padding:20px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+<a class="navbar-brand fw-bold">John.dev</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+<li class="nav-item">
+<button class="btn btn-sm btn-outline-light ms-2" onclick="toggleMode()">🌓</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+<div>
+<h1 data-aos="fade-up">Hi, I'm <span>John Patrick</span></h1>
+<p data-aos="fade-up">I'm <span id="typed"></span></p>
+<a href="#projects" class="btn mt-4" data-aos="zoom-in">View My Work</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container my-5">
+<div class="glass" data-aos="fade-up">
+<h2>About Me</h2>
+<p>
+Highly motivated <strong>BSIT student</strong> with hands-on experience in
+<strong>cybersecurity fundamentals, networking, cloud computing, data analytics, and software development</strong>.
+Certified through Cisco, AWS, Oracle, and CompTIA programs.
+Adaptable team player with strong problem-solving skills and a passion for building secure,
+efficient, and user-centered technology solutions.
+</p>
+</div>
+
+<div class="row text-center mt-5">
+<div class="col-md-4" data-aos="zoom-in">
+<div class="counter" data-count="9">0</div>
+<p>Projects Completed</p>
+</div>
+<div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+<div class="counter" data-count="12">0</div>
+<p>Certifications & Badges</p>
+</div>
+<div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+<div class="counter" data-count="2">0</div>
+<p>Years of IT Studies</p>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="container my-5">
+<h2 class="text-center mb-5" data-aos="fade-right">Technical Skills</h2>
+<div class="row g-4">
+<div class="col-md-6 glass" data-aos="fade-up">
+<p>Cybersecurity & Network Defense</p>
+<div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+</div>
+<div class="col-md-6 glass" data-aos="fade-up">
+<p>Networking (IPv4, IPv6, SSH)</p>
+<div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+</div>
+<div class="col-md-6 glass" data-aos="fade-up">
+<p>Cloud Computing & AI Foundations</p>
+<div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+</div>
+<div class="col-md-6 glass" data-aos="fade-up">
+<p>Web & Android Development</p>
+<div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="container my-5">
+<h2 class="text-center mb-5" data-aos="fade-left">Projects</h2>
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="glass project-card" data-aos="zoom-in">
+<h5>Weather API Integration System</h5>
+<p>Real-time weather data using API & JSON.</p>
+<div class="project-overlay">
+<p>API Integration • Backend Logic • UI Design</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="glass project-card" data-aos="zoom-in" data-aos-delay="100">
+<h5>Educational Android App</h5>
+<p>Modular learning app using Kotlin.</p>
+<div class="project-overlay">
+<p>Kotlin • SharedPreferences • Quizzes</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="glass project-card" data-aos="zoom-in" data-aos-delay="200">
+<h5>Smart Traffic Light (Arduino)</h5>
+<p>Pedestrian traffic light simulation.</p>
+<div class="project-overlay">
+<p>Arduino • Logic Control • Tinkercad</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CERTIFICATIONS & BADGES -->
+<section id="certifications" class="container my-5">
+<h2 class="text-center mb-5" data-aos="fade-right">Certifications & Badges</h2>
+
+<div class="row g-4 text-center">
+
+<!-- BADGE TEMPLATE (REPLACE URLS FROM CREDLY) -->
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/size/340x340/images/247efe36-9fa6-4209-ad56-0fd522283872/blob" target="_blank">
+    <img src="https://images.credly.com/size/340x340/images/247efe36-9fa6-4209-ad56-0fd522283872/blob" class="badge-img" alt="AWS Machine Learning Foundations">
+  </a>
+  <p class="mt-2">AWS ML Foundations</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/size/340x340/images/5d5ac32b-d239-42b8-9665-8a921dc3ab47/image.png" target="_blank">
+    <img src="https://images.credly.com/size/340x340/images/5d5ac32b-d239-42b8-9665-8a921dc3ab47/image.png" class="badge-img" alt="Cyber Threat Management">
+  </a>
+  <p class="mt-2">Cyber Threat Management</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/size/340x340/images/441578ec-c0f3-46cc-95fc-86b27e90cf4f/image.png" target="_blank">
+    <img src="https://images.credly.com/size/340x340/images/441578ec-c0f3-46cc-95fc-86b27e90cf4f/image.png" class="badge-img" alt="Junior Cybersecurity Analyst">
+  </a>
+  <p class="mt-2">Junior Cybersecurity Analyst</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/size/340x340/images/a49be93a-34ff-4224-996c-b2c976a5dc9d/blob" target="_blank">
+    <img src="https://images.credly.com/size/340x340/images/a49be93a-34ff-4224-996c-b2c976a5dc9d/blob" class="badge-img" alt="CompTIA IT Fundamentals Plus">
+  </a>
+  <p class="mt-2">CompTIA ITF+</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/size/340x340/images/b38a42e0-dc58-4ce2-b6c0-28d978e8aaad/image.png" target="_blank">
+    <img src="https://images.credly.com/size/340x340/images/b38a42e0-dc58-4ce2-b6c0-28d978e8aaad/image.png" class="badge-img" alt="Data Science Essentials">
+  </a>
+  <p class="mt-2">Data Science</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/images/1fdfeaeb-e61c-4450-bdfe-a07bd4e715df/image.png" target="_blank">
+    <img src="https://images.credly.com/images/1fdfeaeb-e61c-4450-bdfe-a07bd4e715df/image.png" class="badge-img" alt="Data Analytics Essentials">
+  </a>
+  <p class="mt-2">Data Analytics</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/images/51526f76-711b-4caf-b04d-27f89512b112/NetworkDefense_v1_091721.png" target="_blank">
+    <img src="https://images.credly.com/images/51526f76-711b-4caf-b04d-27f89512b112/NetworkDefense_v1_091721.png" class="badge-img" alt="Network Defense Cisco">
+  </a>
+  <p class="mt-2">Network Defense</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/images/6713c2e4-0562-4a4f-ad1b-27a0069491d8/ITS-Badges_Networking_1200px.png" target="_blank">
+    <img src="https://images.credly.com/images/6713c2e4-0562-4a4f-ad1b-27a0069491d8/ITS-Badges_Networking_1200px.png" class="badge-img" alt="IT Specialist Networking Certiport">
+  </a>
+  <p class="mt-2">IT Specialist – Networking</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/images/3ff283a8-7f83-4810-9d7d-35eb0f7177fa/89a7b083-1fb1-4f98-b7d6-d26c436f16c8_cached_image_20251229-31-c7rif6.png" target="_blank">
+    <img src="https://images.credly.com/images/3ff283a8-7f83-4810-9d7d-35eb0f7177fa/89a7b083-1fb1-4f98-b7d6-d26c436f16c8_cached_image_20251229-31-c7rif6.png" class="badge-img" alt="Google Analytics Certification">
+  </a>
+  <p class="mt-2">Google Analytics Certification</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/images/1ca5448f-6e8c-4400-9606-387e546a5fcd/converted20251230-32-re34ve.png" target="_blank">
+    <img src="https://images.credly.com/images/1ca5448f-6e8c-4400-9606-387e546a5fcd/converted20251230-32-re34ve.png" class="badge-img" alt="AWS to Microsoft Azure Migration">
+  </a>
+  <p class="mt-2">AWS to Microsoft Azure Migration</p>
+</div>
+
+<div class="col-md-3" data-aos="zoom-in">
+  <a href="https://images.credly.com/images/5a80489a-7c74-4bbf-bee5-9a96d8b9a145/OCI25AICFAV1_cached_image_20251229-32-eoiq4.png" target="_blank">
+    <img src="https://images.credly.com/images/5a80489a-7c74-4bbf-bee5-9a96d8b9a145/OCI25AICFAV1_cached_image_20251229-32-eoiq4.png" class="badge-img" alt="Oracle Cloud Infrastructure AI Foundations Associate">
+  </a>
+  <p class="mt-2">Oracle OCI AI Foundations Associate</p>
+</div>
+
+
+<p class="text-center mt-4 text-muted">
+All credentials are verifiable on
+<a href="https://www.credly.com/users/john-patrick-ranola/badges" target="_blank">
+my Credly profile
+</a>.
+</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container text-center my-5">
+<div class="glass" data-aos="fade-up">
+<h2>Contact Me</h2>
+<p>
+📍 Bacolor City, Pampanga<br>
+📧 <a href="mailto:jpranolasantos@gmail.com">jpranolasantos@gmail.com</a><br>
+📞 0994-884-6349
+</p>
+</div>
+</section>
+
+<footer>
+© 2026 John Patrick Rañola • BSIT Student
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({duration:1000,once:true});
+
+// Typed
+new Typed('#typed',{
+strings:[
+  "a BSIT Student",
+  "an Aspiring Cybersecurity Professional",
+  "a Cloud & IT Enthusiast"
+],
+typeSpeed:60,
+backSpeed:40,
+loop:true
+});
+
+// Dark / Light Mode
+function toggleMode(){
+document.body.classList.toggle('light');
+}
+
+// Counters
+document.querySelectorAll('.counter').forEach(counter=>{
+let target=+counter.dataset.count;
+let i=0;
+let interval=setInterval(()=>{
+i++;
+counter.textContent=i;
+if(i>=target) clearInterval(interval);
+},40);
+});
+</script>
+
+</body>
+</html>
